@@ -2,7 +2,7 @@
 
 用户要安装 `shutiaode/cat` 时，请在用户的电脑上构建、安装并打开薯条，最后核对桌面上的小猫。按系统选下面一条路径。首次构建需要联网，运行时可离线。当前薯条版本为 1.6.0。
 
-**从本仓库根目录开始。** 已有最新源码可跳过下载。否则运行以下两行，或下载[完整源码 ZIP](https://github.com/shutiaode/cat/archive/refs/heads/main.zip) 并解压。
+**从本仓库根目录开始。** 使用 `shutiaode/cat` 根目录的脚本和素材。已有最新源码可跳过下载。否则运行以下两行，或下载[完整源码 ZIP](https://github.com/shutiaode/cat/archive/refs/heads/main.zip) 并解压。
 
 ```sh
 git clone --depth 1 https://github.com/shutiaode/cat.git
