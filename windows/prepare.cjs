@@ -2,11 +2,12 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const {execFileSync} = require('node:child_process')
+const root = path.resolve(__dirname, '..')
+process.chdir(root)
 const esbuild = require('esbuild')
-process.chdir(path.resolve(__dirname,'..'))
 execFileSync(process.execPath, ['build.cjs'], {stdio:'inherit'})
 const src = fs.readFileSync('build/index.html','utf8')
-const bridge = esbuild.buildSync({entryPoints:['windows/desktop.ts'],minify:true,format:'iife',
+const bridge = esbuild.buildSync({absWorkingDir:root, entryPoints:[path.join(__dirname,'desktop.ts')],minify:true,format:'iife',
   target:'chrome100',bundle:true,write:false,legalComments:'inline'}).outputFiles[0].text
 const html = src.replace("connect-src 'none'", "connect-src ipc: http://ipc.localhost https://ipc.localhost")
   .replace('</body>', () => '<script>'+bridge.replace(/<\/script/gi,'<\\/script')+'</script></body>')
