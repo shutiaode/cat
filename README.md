@@ -1,47 +1,63 @@
-# 薯条敲键盘 · 给豆包和其他安装助手
+# 薯条敲键盘
 
-用户要安装 `shutiaode/cat` 时，请在用户的电脑上构建、安装并打开薯条，最后核对桌面上的小猫。按系统选下面一条路径。首次构建需要联网，运行时可离线。当前薯条版本为 1.6.0。若用户已安装同版，直接打开并验收。
+<img align="right" src="./preview.png" width="128" alt="薯条坐在键盘前">
 
-**从本仓库根目录开始。** 使用 `shutiaode/cat` 根目录的脚本和素材。已有最新源码可跳过下载。否则运行以下两行，或下载[完整源码 ZIP](https://github.com/shutiaode/cat/archive/refs/heads/main.zip) 并解压。
+薯条敲键盘是一款适用于 Windows 和 macOS 的桌面宠物。打字时，薯条会跟着节奏敲键盘，视线也会跟随鼠标。支持拖动、摸头和切换三种造型。
+
+**1.6.0** · [Windows](#windows) · [macOS](#macos) · [使用指南](./GUIDE.md) · [来源与致谢](#来源与致谢)
+
+## 从源码安装
+
+首次构建需要联网下载依赖，安装后可离线运行。已有源码可跳过下载，直接进入仓库根目录。
 
 ```sh
 git clone --depth 1 https://github.com/shutiaode/cat.git
 cd cat
 ```
 
-## Windows 10 / 11
+也可以下载[源码 ZIP](https://github.com/shutiaode/cat/archive/refs/heads/main.zip)，解压后进入 `cat-main`。以下命令均在根目录执行，使用与当前系统对应的一组即可。`KuroCat/` 是上游工程目录，薯条的构建入口在根目录的 [package.json](./package.json)。
 
-**准备环境**　Node.js 22 LTS 或兼容版本、npm、Rust stable（MSVC，含 Cargo）、Visual Studio 的「使用 C++ 的桌面开发」和 Windows SDK、Edge WebView2。按[官方环境说明](https://v2.tauri.app/start/prerequisites/#windows)补齐本机缺少的组件。
+### Windows
 
-**构建、安装并打开**　在仓库根目录用 PowerShell 依次运行。首次编译 Rust 依赖可能需要几分钟。若工具等待超时，先检查原构建进程和日志，避免重复启动。
+**系统要求**　Windows 10 或 11，Microsoft Edge WebView2 运行时。
+
+**构建依赖**　Node.js 22、npm、Rust stable（MSVC 工具链，含 Cargo）、Visual Studio Build Tools 的「使用 C++ 的桌面开发」工作负载及 Windows SDK。详见 [Tauri 环境配置](https://v2.tauri.app/start/prerequisites/#windows)。
+
+在 PowerShell 中依次执行以下命令。
 
 ```powershell
 npm.cmd ci --include=dev --include=optional --ignore-scripts --no-audit --no-fund
 npm.cmd run install:windows
 ```
 
-第二条命令会调用原版 Tauri 构建入口 `npm run tauri:build`，生成薯条的程序，复制到 `%LOCALAPPDATA%\Programs\ShutiaoCat\ShutiaoCat.exe`，在开始菜单创建「薯条敲键盘」快捷方式并启动。无需管理员权限安装应用本身。
+`install:windows` 调用 Tauri 编译应用，安装到当前用户目录，创建开始菜单快捷方式并启动。首次编译 Rust 依赖可能需要几分钟。
+
+- 安装路径为 `%LOCALAPPDATA%\Programs\ShutiaoCat\ShutiaoCat.exe`。
+- 再次启动时，在开始菜单搜索「薯条敲键盘」。
 
 <details>
-<summary>分步构建与排查</summary>
+<summary>分步构建与安装</summary>
 
-- 只构建用 `npm.cmd run tauri:build`。默认产物在 `KuroCat\src-tauri\target\release\ShutiaoCat.exe`。
-- 构建成功后单独安装用 `node windows/install.cjs`。若已有同名程序或快捷方式，先核对目标。安装目录里已经有程序时，优先检查现有版本，无需重新编译。
-- 找不到 `link.exe` 时检查 Visual Studio C++ 工具和 Windows SDK。提示 WebView2 缺失时使用[微软官方运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
-- 薯条版由根目录脚本加载 [KuroCat](./KuroCat/) 工程。上游官网的一键安装命令下载的是原版黑猫。
+安装 npm 依赖后，运行 `npm.cmd run tauri:build` 仅编译程序。默认输出为 `KuroCat\src-tauri\target\release\ShutiaoCat.exe`。
+
+运行 `node windows/install.cjs` 安装并启动已有构建。只安装时可加 `--no-launch`。若提示快捷方式创建失败，先检查安装路径中的可执行文件。
 
 </details>
 
-## macOS 13 及以上
+### macOS
 
-使用现有 Swift 外壳，兼容 Apple 芯片与 Intel。需要 Node.js 18+、npm 和 Xcode 命令行工具。构建命令会完成本地签名与自检。
+**系统要求**　macOS 13 或更高版本，支持 Apple 芯片和 Intel 处理器。
+
+**构建依赖**　Node.js 18 或更高版本、npm、Xcode 命令行工具（含 Swift 和 macOS SDK）。
+
+在终端中执行以下命令构建应用。构建脚本会完成本地签名和自检，输出 `build/薯条敲键盘.app`。
 
 ```sh
 npm ci --include=dev --include=optional --ignore-scripts --no-audit --no-fund
 npm run build:mac
 ```
 
-构建通过后，首次安装到个人应用程序目录。
+构建成功后，首次安装到当前用户的应用程序目录并打开。
 
 ```sh
 app="$HOME/Applications/薯条敲键盘.app"
@@ -51,16 +67,24 @@ mkdir -p "$HOME/Applications" &&
   /usr/bin/open "$app"
 ```
 
-## 验收
+再次启动时，按 `⌘ 空格` 搜索「薯条敲键盘」。本机构建的应用未经 Apple 公证。如遇系统安全提示，请参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。
 
-- 首次启动应看到小猫在屏幕右下角试敲。Windows 看系统托盘，Mac 看菜单栏。右键小猫，确认有「默认薯条」「蓬松薯条」「真实薯条」三款造型。
-- 升级前保留旧版和设置，遇到其他同名应用不要覆盖。系统安全提示由用户本人确认。默认模式无需代用户开启输入监控。
-- 告诉用户实际安装位置、下次如何启动及验收结果。只能核实进程时说明画面未确认。失败时报告出错步骤和原始报错。若打开的是原版黑猫，请检查是否误用了上游安装脚本。
+## 验证安装
+
+首次启动时，薯条会出现在屏幕右下角并试敲几下。右键点击小猫，选择「试敲几下」即可检查动画。菜单中可切换「默认薯条」「蓬松薯条」和「真实薯条」。
+
+- **找不到窗口**　从 Windows 系统托盘或 Mac 菜单栏打开小猫菜单，选择「移回主屏右下角」。Mac 版不显示 Dock 图标。
+- **已有安装**　首次安装命令不会覆盖同名程序。如果已安装当前版本，直接从上述位置启动即可。升级前请退出并备份旧版。
+- **构建中断**　先检查编译进程是否仍在运行。Windows 缺少 `link.exe` 时检查 C++ 生成工具和 Windows SDK，缺少 WebView2 时安装[微软官方运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+## 输入与隐私
+
+Windows 版使用本机键鼠事件驱动动画，传给动画页面的是敲击节奏和鼠标相对位置。Mac 版默认使用系统键击次数，只有主动开启「跟随实际键位」才申请输入监控权限。应用不保存输入文字。
 
 ## 来源与致谢
 
-感谢 [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) 的原作者及社区贡献者。仓库内的 [KuroCat](./KuroCat/) 基于上游 [5.2.6 · 6e682b6](https://github.com/qianyiai/KuroCat/tree/6e682b619000739fb6e8963e3b8a1d3690ee3cce)。Windows 版沿用其 Tauri 工程、全局输入与密码框保护，两个平台共用其 2D 引擎和薯条的五张素材。[改动说明](./upstream/README.md) · [MIT 许可](./KuroCat-MIT.txt)
+感谢 [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) 的原作者和社区贡献者。两个平台共用 KuroCat 的 2D 引擎和薯条的角色素材。Windows 版沿用上游 Tauri 工程、输入事件处理和密码框保护，Mac 版使用 Swift 实现桌面窗口和菜单栏。
+
+[上游版本 5.2.6 · 6e682b6](https://github.com/qianyiai/KuroCat/tree/6e682b619000739fb6e8963e3b8a1d3690ee3cce) · [适配说明](./upstream/README.md) · [KuroCat MIT 许可](./KuroCat-MIT.txt)
 
 Copyright (c) 2026 KuroCat Contributors
-
-[粉丝使用指南](./GUIDE.md)
