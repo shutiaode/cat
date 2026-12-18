@@ -2,6 +2,8 @@
 
 你打字，薯条就在桌面上陪你敲键盘。点一下摸摸头，拖一拖就能搬家。
 
+薯条的桌面互动基于 [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) 的 2D 引擎。感谢原作者和所有贡献者！[查看来源与致谢](#来源与致谢)
+
 <img src="./preview.png" alt="薯条坐在小键盘前，双爪放在键帽上" width="250">
 
 **Mac 版 1.5.0** · macOS 13 及以上 · Apple 芯片与 Intel · 装好后可离线使用
@@ -39,4 +41,14 @@
 - **键盘与隐私** · 默认用系统键击次数驱动动作，眼神跟随鼠标，不需要输入监控。只有你勾选「跟随实际键位」才会请求[输入监控](https://support.apple.com/zh-cn/guide/mac-help/mchl4cedafb6/mac)，用物理键位驱动落爪。不保存输入文字，不上传键击，偏好仅存本机。
 - **退出或卸载** · 右键选「退出薯条敲键盘」。卸载时再把应用移到废纸篓即可。不会添加登录启动项，移除应用后可能保留本地偏好。
 
-桌面动画使用了 [KuroCat](https://github.com/qianyiai/KuroCat/tree/2905e0293f360c8c1e6abb577b277eee9fd91a28) 的部分 2D 引擎。原引擎的 [MIT 许可和版权声明](./KuroCat-MIT.txt) 也随应用附带。
+## 来源与致谢
+
+感谢 [qianyiai](https://github.com/qianyiai) 和 [KuroCat](https://github.com/qianyiai/KuroCat) 社区开源桌面小猫的动画引擎。
+
+「薯条敲键盘」是独立制作的 Mac 挂件。我们从 KuroCat 的 [提交 `2905e029`](https://github.com/qianyiai/KuroCat/tree/2905e0293f360c8c1e6abb577b277eee9fd91a28) 选取了 [2D 引擎](https://github.com/qianyiai/KuroCat/blob/2905e0293f360c8c1e6abb577b277eee9fd91a28/src/catEngine.ts) 及相关源码，复用了键盘绘制、按键响应、视线跟随和摸头互动等功能。
+
+这版的角色取材于我们家猫咪薯条的照片和视频。我们为它制作了五种造型，调整了抬爪和落键动作，并用 Swift 实现了 Mac 悬浮窗口、菜单栏和按键计数模式。
+
+KuroCat 引擎版权归原贡献者所有。仓库和应用内均保留了完整的 [MIT 许可与版权声明](./KuroCat-MIT.txt)。
+
+> Copyright (c) 2026 KuroCat Contributors
