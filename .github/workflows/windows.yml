@@ -30,7 +30,13 @@ jobs:
         shell: pwsh
         run: |
           $exe = (Resolve-Path "$env:LOCALAPPDATA/Programs/ShutiaoCat/ShutiaoCat.exe" -ErrorAction Stop).Path
-          $test = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
+          $folder = [Environment]::GetFolderPath('Programs')
+          $shortcut = Get-Item -LiteralPath (Join-Path $folder '薯条敲键盘.lnk') -ErrorAction Stop
+          $shell = New-Object -ComObject Shell.Application
+          $target = $shell.NameSpace($folder).ParseName($shortcut.Name).GetLink.Path
+          if ($target -ne $exe) { throw "Invalid start menu target: $target" }
+          Write-Host "PASS: 薯条敲键盘.lnk -> $target"
+          $test = Start-Process -FilePath $target -ArgumentList '--smoke-test' -PassThru
           if (-not $test.WaitForExit(60000)) { $test.Kill(); throw 'WebView did not report readiness' }
           if ($test.ExitCode -ne 0) { throw "Pet smoke test exited with $($test.ExitCode)" }
           Write-Host "PASS: visible WebView, loaded cat, animation frames and strikes"
