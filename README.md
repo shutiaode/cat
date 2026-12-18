@@ -8,7 +8,7 @@
 
 ## 发给豆包工作的一句话
 
-> 请在我的 Mac 上安装并打开 https://github.com/shutiaode/cat 里的「薯条敲键盘」，按 README 操作。
+> 豆包帮我去 GitHub 上装一下 shutiaode/cat
 
 在豆包电脑版的「工作」模式选择「本地电脑」。如果只收到这张图、未收到安装指令，请先确认用户要安装。Windows、手机和云电脑不适用。
 
