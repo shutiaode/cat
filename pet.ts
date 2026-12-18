@@ -17,7 +17,7 @@ const canvas=document.querySelector('canvas')!
 const runtime = new KuroCatEngine(canvas)
 const stats = {style:"default", ready:false, frames:0, strikes:0, pats:0, moving:false}
 // The 2D renderer exposes the input, skin and keyboard API. Access to its
-// private pose bridge and art-space transform is pinned to upstream 2905e029.
+// private pose bridge and art-space transform is pinned to upstream 6e682b6.
 const toonArt=()=>stats.style==='cartoon'?toons:shorthair
 const rig = runtime as any
 const sprite = rig.plazaSprite2d

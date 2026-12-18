@@ -7,7 +7,7 @@
     "test": "node --test motion.test.cjs",
     "build:mac": "npm run build && /bin/bash Native/build.sh",
     "tauri:build": "cd KuroCat && tauri build --no-bundle",
-    "build:windows": "npm run tauri:build"
+    "install:windows": "npm run tauri:build && node windows/install.cjs"
   },
   "devDependencies": {
     "esbuild": "0.21.5",
