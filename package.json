@@ -1,0 +1,13 @@
+{
+  "name": "shutiao-kurocat",
+  "private": true,
+  "version": "1.6.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test motion.test.cjs",
+    "build:mac": "npm run build && /bin/bash Native/build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5"
+  }
+}

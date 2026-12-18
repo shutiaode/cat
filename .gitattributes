@@ -1,4 +1,3 @@
-*.zip binary
 *.png binary
 *.sh text eol=lf
-SHA256SUMS text eol=lf
+upstream/src/*.ts -text whitespace=cr-at-eol

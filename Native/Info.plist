@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key><string>薯条敲键盘</string>
+    <key>CFBundleName</key><string>薯条敲键盘</string>
+    <key>CFBundleExecutable</key><string>ShutiaoKuro</string>
+    <key>CFBundleIdentifier</key><string>com.github.shutiaode.cat</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.6.0</string>
+    <key>CFBundleVersion</key><string>8</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSInputMonitoringUsageDescription</key>
+    <string>仅在打开跟随实际键位时，把物理按键的位置传给薯条的本地动画。关闭后只用系统的键击次数。</string>
+</dict>
+</plist>
