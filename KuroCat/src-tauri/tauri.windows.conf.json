@@ -1,0 +1,40 @@
+{
+  "productName": "ShutiaoCat",
+  "version": "1.6.0",
+  "identifier": "com.github.shutiaode.cat",
+  "build": {
+    "beforeBuildCommand": "node ../windows/prepare.cjs",
+    "frontendDist": "../shutiao-dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "薯条敲键盘",
+        "width": 290,
+        "height": 290,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": false,
+        "center": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "shutiao-icons/icon.ico",
+      "shutiao-icons/128x128.png"
+    ],
+    "publisher": "薯条",
+    "shortDescription": "薯条敲键盘",
+    "windows": {
+      "nsis": null
+    }
+  }
+}

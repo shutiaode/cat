@@ -5,9 +5,13 @@
   "scripts": {
     "build": "node build.cjs",
     "test": "node --test motion.test.cjs",
-    "build:mac": "npm run build && /bin/bash Native/build.sh"
+    "build:mac": "npm run build && /bin/bash Native/build.sh",
+    "tauri:build": "cd KuroCat && tauri build --no-bundle",
+    "build:windows": "npm run tauri:build"
   },
   "devDependencies": {
-    "esbuild": "0.21.5"
+    "esbuild": "0.21.5",
+    "@tauri-apps/cli": "2.12.6",
+    "@tauri-apps/api": "2.12.5"
   }
 }

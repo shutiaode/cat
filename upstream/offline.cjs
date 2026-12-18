@@ -1,6 +1,6 @@
 // Local esbuild adapter for the silent desktop pet. Keep the upstream files untouched.
 const path = require('node:path');
-const src = path.join(__dirname, 'src');
+const src = path.resolve(__dirname, '../KuroCat/src');
 
 module.exports = {
   name: 'shutiao-offline',

@@ -1,7 +1,7 @@
-import { KuroCatEngine } from './upstream/src/catEngine'
-import { resolveKeyByVk } from './upstream/src/keyboardLayout'
-import { macbookFinishes } from './upstream/src/macbookFinish'
-import type { PlazaSprite2DFrameState } from './upstream/src/plazaSprite2dRenderer'
+import { KuroCatEngine } from './KuroCat/src/catEngine'
+import { resolveKeyByVk } from './KuroCat/src/keyboardLayout'
+import { macbookFinishes } from './KuroCat/src/macbookFinish'
+import type { PlazaSprite2DFrameState } from './KuroCat/src/plazaSprite2dRenderer'
 
 import { clamp, unit, ease, typingPose } from './motion'
 import { drawToonBase, drawToonCat, drawToonFoot, prepareToon } from './toon'

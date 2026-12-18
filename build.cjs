@@ -18,7 +18,7 @@ async function assemble() {
   const cartoon = asset('cartoon', 1536, 1024)
   const shorthair = asset('shorthair', 1131, 1391)
   const ears = asset('ears', 1076, 1462)
-  const license=fs.readFileSync('upstream/LICENSE','utf8')
+  const license=fs.readFileSync('KuroCat/LICENSE','utf8')
   const result=await esbuild.build({bundle:true,format:'iife',target:'safari16',entryPoints:['pet.ts'],
     minify:true,plugins:[offline],write:false,legalComments:'inline'})
   const js=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')

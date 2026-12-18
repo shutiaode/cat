@@ -1,3 +1,3 @@
 *.png binary
 *.sh text eol=lf
-upstream/src/*.ts -text whitespace=cr-at-eol
+KuroCat/** -text whitespace=cr-at-eol
