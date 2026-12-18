@@ -4,7 +4,7 @@
 
 薯条敲键盘是一款适用于 Windows 和 macOS 的桌面宠物。打字时，薯条会跟着节奏敲键盘，视线也会跟随鼠标。支持拖动、摸头和切换三种造型。
 
-**1.6.0** · [Windows](#windows) · [macOS](#macos) · [使用指南](./GUIDE.md) · [来源与致谢](#来源与致谢)
+**1.6.0** · [Windows](#windows) · [macOS](#macos) · [分享指引](./GUIDE.md) · [来源与致谢](#来源与致谢)
 
 ## 从源码安装
 
@@ -76,6 +76,10 @@ mkdir -p "$HOME/Applications" &&
 - **找不到窗口**　从 Windows 系统托盘或 Mac 菜单栏打开小猫菜单，选择「移回主屏右下角」。Mac 版不显示 Dock 图标。
 - **已有安装**　首次安装命令不会覆盖同名程序。如果已安装当前版本，直接从上述位置启动即可。升级前请退出并备份旧版。
 - **构建中断**　先检查编译进程是否仍在运行。Windows 缺少 `link.exe` 时检查 C++ 生成工具和 Windows SDK，缺少 WebView2 时安装[微软官方运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+## 卸载
+
+先从托盘或菜单栏退出薯条。Windows 下删除安装目录中的 `ShutiaoCat.exe`、`KuroCat-MIT.txt` 和开始菜单中的「薯条敲键盘」快捷方式。macOS 下将 `~/Applications/薯条敲键盘.app` 移到废纸篓。
 
 ## 输入与隐私
 
